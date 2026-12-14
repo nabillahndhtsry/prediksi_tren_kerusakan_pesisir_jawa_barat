@@ -1,0 +1,23 @@
+{
+  "frequency": "monthly",
+  "rows": 1056,
+  "cols": 21,
+  "time_range": [
+    "2018-01",
+    "2025-12"
+  ],
+  "duplicate_keys": 0,
+  "missing_total": 0,
+  "target_stats": {
+    "count": 1056.0,
+    "mean": 91.8048,
+    "std": 56.6517,
+    "min": 19.2,
+    "25%": 48.0,
+    "50%": 69.95,
+    "75%": 127.9,
+    "max": 323.5
+  },
+  "adf_stationary_level_count": 9,
+  "adf_stationary_diff1_count": 11
+}

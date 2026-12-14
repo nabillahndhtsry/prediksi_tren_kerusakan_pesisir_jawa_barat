@@ -1,0 +1,112 @@
+[
+  {
+    "id_kabupaten": "JB-01",
+    "nama_kabupaten_kota": "Kabupaten Bekasi",
+    "label_singkat": "Bekasi",
+    "zona_pesisir": "Pantura",
+    "lat": -6.017,
+    "lon": 107.018,
+    "lokasi_pantau": "Muara Gembong",
+    "karakteristik": "Penurunan muka tanah tinggi (Muara Gembong), rawan banjir rob dan abrasi tambak."
+  },
+  {
+    "id_kabupaten": "JB-02",
+    "nama_kabupaten_kota": "Kabupaten Karawang",
+    "label_singkat": "Karawang",
+    "zona_pesisir": "Pantura",
+    "lat": -6.042,
+    "lon": 107.365,
+    "lokasi_pantau": "Cibuaya - Pakisjaya",
+    "karakteristik": "Abrasi aktif (Cibuaya, Pakisjaya) dan konversi lahan tambak pesisir."
+  },
+  {
+    "id_kabupaten": "JB-03",
+    "nama_kabupaten_kota": "Kabupaten Subang",
+    "label_singkat": "Subang",
+    "zona_pesisir": "Pantura",
+    "lat": -6.228,
+    "lon": 107.768,
+    "lokasi_pantau": "Blanakan - Legonkulon",
+    "karakteristik": "Pesisir lumpur landai (Blanakan, Legonkulon) dengan genangan banjir rob musiman."
+  },
+  {
+    "id_kabupaten": "JB-04",
+    "nama_kabupaten_kota": "Kabupaten Indramayu",
+    "label_singkat": "Indramayu",
+    "zona_pesisir": "Pantura",
+    "lat": -6.318,
+    "lon": 108.320,
+    "lokasi_pantau": "Eretan - Cantigi",
+    "karakteristik": "Garis pantai terpanjang Pantura Jabar dengan abrasi masif dan banjir rob berulang."
+  },
+  {
+    "id_kabupaten": "JB-05",
+    "nama_kabupaten_kota": "Kabupaten Cirebon",
+    "label_singkat": "Kab. Cirebon",
+    "zona_pesisir": "Pantura",
+    "lat": -6.595,
+    "lon": 108.535,
+    "lokasi_pantau": "Kapetakan - Gebang",
+    "karakteristik": "Elevasi rendah dengan banjir rob berkala di muara sungai dan kawasan tambak."
+  },
+  {
+    "id_kabupaten": "JB-06",
+    "nama_kabupaten_kota": "Kota Cirebon",
+    "label_singkat": "Kota Cirebon",
+    "zona_pesisir": "Pantura",
+    "lat": -6.717,
+    "lon": 108.575,
+    "lokasi_pantau": "Pelabuhan Muara Jati",
+    "karakteristik": "Kawasan pesisir perkotaan dan pelabuhan dengan kebutuhan proteksi drainase rob."
+  },
+  {
+    "id_kabupaten": "JB-07",
+    "nama_kabupaten_kota": "Kabupaten Sukabumi",
+    "label_singkat": "Sukabumi",
+    "zona_pesisir": "Pansela",
+    "lat": -6.992,
+    "lon": 106.545,
+    "lokasi_pantau": "Palabuhanratu - Cisolok",
+    "karakteristik": "Garis pantai terpanjang Pansela yang terpapar langsung gelombang tinggi Samudra Hindia."
+  },
+  {
+    "id_kabupaten": "JB-08",
+    "nama_kabupaten_kota": "Kabupaten Cianjur",
+    "label_singkat": "Cianjur",
+    "zona_pesisir": "Pansela",
+    "lat": -7.456,
+    "lon": 107.125,
+    "lokasi_pantau": "Sindangbarang - Agrabinta",
+    "karakteristik": "Pantai bertebing dan pasir terbuka dengan ancaman abrasi gelombang pasang."
+  },
+  {
+    "id_kabupaten": "JB-09",
+    "nama_kabupaten_kota": "Kabupaten Garut",
+    "label_singkat": "Garut",
+    "zona_pesisir": "Pansela",
+    "lat": -7.658,
+    "lon": 107.690,
+    "lokasi_pantau": "Pameungpeuk - Santolo",
+    "karakteristik": "Energi gelombang tinggi Samudra Hindia (Pameungpeuk, Cibalong) memicu pengikisan pantai."
+  },
+  {
+    "id_kabupaten": "JB-10",
+    "nama_kabupaten_kota": "Kabupaten Tasikmalaya",
+    "label_singkat": "Tasikmalaya",
+    "zona_pesisir": "Pansela",
+    "lat": -7.752,
+    "lon": 108.055,
+    "lokasi_pantau": "Cipatujah - Karangtawulan",
+    "karakteristik": "Kawasan pantai selatan terbuka (Cipatujah) dengan tebing pantai relatif tinggi."
+  },
+  {
+    "id_kabupaten": "JB-11",
+    "nama_kabupaten_kota": "Kabupaten Pangandaran",
+    "label_singkat": "Pangandaran",
+    "zona_pesisir": "Pansela",
+    "lat": -7.695,
+    "lon": 108.650,
+    "lokasi_pantau": "Pantai Pangandaran - Parigi",
+    "karakteristik": "Teluk wisata bahari dan perikanan yang rentan terhadap gelombang pasang Samudra Hindia."
+  }
+]

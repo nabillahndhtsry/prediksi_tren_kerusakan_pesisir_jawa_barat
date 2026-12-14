@@ -1,0 +1,704 @@
+{
+  "frequency": "monthly",
+  "adaptive_temporal_params": {
+    "lookback_lstm": 6,
+    "rf_lags": [
+      1,
+      2
+    ],
+    "rf_rolling_window": 3,
+    "max_history_lag": 3,
+    "retensi_tanpa_padding": 18,
+    "retensi_dengan_konteks_ekor_latih": 24
+  },
+  "leakage_audit": {
+    "temporal_split_ratio": "75:25",
+    "train_rows": 792,
+    "test_rows": 264,
+    "train_period_range": [
+      "2018-01",
+      "2023-12"
+    ],
+    "test_period_range": [
+      "2024-01",
+      "2025-12"
+    ],
+    "excluded_leakage_columns": [
+      "luas_genangan_rob_hektar",
+      "luas_daratan_terabrasi_hektar",
+      "panjang_pantai_terabrasi_km",
+      "frekuensi_kejadian_rob",
+      "kategori_kerentanan"
+    ],
+    "scaler_fitted_on": "train_only",
+    "identical_test_samples": 264
+  },
+  "best_model": {
+    "name": "LSTM",
+    "n_samples": 264,
+    "rmse": 24.5746,
+    "mae": 17.2023,
+    "mape_pct": 17.5543,
+    "r2": 0.8119,
+    "mape_category": "Akurasi Baik (10%-20%)"
+  },
+  "overall_comparison": {
+    "ARIMA": {
+      "n_samples": 264,
+      "rmse": 29.2121,
+      "mae": 19.1646,
+      "mape_pct": 19.1542,
+      "r2": 0.7343,
+      "mape_category": "Akurasi Baik (10%-20%)"
+    },
+    "Random Forest": {
+      "n_samples": 264,
+      "rmse": 25.545,
+      "mae": 17.4974,
+      "mape_pct": 17.9669,
+      "r2": 0.7968,
+      "mape_category": "Akurasi Baik (10%-20%)"
+    },
+    "LSTM": {
+      "n_samples": 264,
+      "rmse": 24.5746,
+      "mae": 17.2023,
+      "mape_pct": 17.5543,
+      "r2": 0.8119,
+      "mape_category": "Akurasi Baik (10%-20%)"
+    }
+  },
+  "arima_multistep_reference": {
+    "n_samples": 264,
+    "rmse": 24.7078,
+    "mae": 17.0501,
+    "mape_pct": 17.6396,
+    "r2": 0.8099,
+    "mape_category": "Akurasi Baik (10%-20%)"
+  },
+  "zone_comparison": {
+    "Pansela": {
+      "ARIMA": {
+        "n_samples": 120,
+        "rmse": 9.3231,
+        "mae": 7.672,
+        "mape_pct": 13.8392,
+        "r2": 0.4668,
+        "mape_category": "Akurasi Baik (10%-20%)"
+      },
+      "Random Forest": {
+        "n_samples": 120,
+        "rmse": 9.484,
+        "mae": 7.7212,
+        "mape_pct": 13.873,
+        "r2": 0.4482,
+        "mape_category": "Akurasi Baik (10%-20%)"
+      },
+      "LSTM": {
+        "n_samples": 120,
+        "rmse": 10.9347,
+        "mae": 9.0268,
+        "mape_pct": 15.1845,
+        "r2": 0.2665,
+        "mape_category": "Akurasi Baik (10%-20%)"
+      }
+    },
+    "Pantura": {
+      "ARIMA": {
+        "n_samples": 144,
+        "rmse": 38.6268,
+        "mae": 28.7416,
+        "mape_pct": 23.5834,
+        "r2": 0.5223,
+        "mape_category": "Akurasi Layak (20%-50%)"
+      },
+      "Random Forest": {
+        "n_samples": 144,
+        "rmse": 33.487,
+        "mae": 25.6443,
+        "mape_pct": 21.3784,
+        "r2": 0.641,
+        "mape_category": "Akurasi Layak (20%-50%)"
+      },
+      "LSTM": {
+        "n_samples": 144,
+        "rmse": 31.7417,
+        "mae": 24.0152,
+        "mape_pct": 19.5292,
+        "r2": 0.6774,
+        "mape_category": "Akurasi Baik (10%-20%)"
+      }
+    }
+  },
+  "per_regency_comparison": {
+    "JB-01": {
+      "nama_kabupaten_kota": "Kabupaten Bekasi",
+      "zona_pesisir": "Pantura",
+      "models": {
+        "ARIMA": {
+          "n_samples": 24,
+          "rmse": 36.614,
+          "mae": 28.2302,
+          "mape_pct": 20.4772,
+          "r2": -0.0202,
+          "mape_category": "Akurasi Layak (20%-50%)"
+        },
+        "Random Forest": {
+          "n_samples": 24,
+          "rmse": 37.5161,
+          "mae": 26.9414,
+          "mape_pct": 19.0013,
+          "r2": -0.0711,
+          "mape_category": "Akurasi Baik (10%-20%)"
+        },
+        "LSTM": {
+          "n_samples": 24,
+          "rmse": 36.0537,
+          "mae": 26.8928,
+          "mape_pct": 19.2773,
+          "r2": 0.0108,
+          "mape_category": "Akurasi Baik (10%-20%)"
+        }
+      }
+    },
+    "JB-02": {
+      "nama_kabupaten_kota": "Kabupaten Karawang",
+      "zona_pesisir": "Pantura",
+      "models": {
+        "ARIMA": {
+          "n_samples": 24,
+          "rmse": 27.9304,
+          "mae": 23.7958,
+          "mape_pct": 17.3674,
+          "r2": -0.0149,
+          "mape_category": "Akurasi Baik (10%-20%)"
+        },
+        "Random Forest": {
+          "n_samples": 24,
+          "rmse": 32.7795,
+          "mae": 26.8233,
+          "mape_pct": 20.6036,
+          "r2": -0.3979,
+          "mape_category": "Akurasi Layak (20%-50%)"
+        },
+        "LSTM": {
+          "n_samples": 24,
+          "rmse": 26.3998,
+          "mae": 22.6704,
+          "mape_pct": 16.3922,
+          "r2": 0.0933,
+          "mape_category": "Akurasi Baik (10%-20%)"
+        }
+      }
+    },
+    "JB-03": {
+      "nama_kabupaten_kota": "Kabupaten Subang",
+      "zona_pesisir": "Pantura",
+      "models": {
+        "ARIMA": {
+          "n_samples": 24,
+          "rmse": 62.2327,
+          "mae": 47.481,
+          "mape_pct": 30.4295,
+          "r2": -3.5457,
+          "mape_category": "Akurasi Layak (20%-50%)"
+        },
+        "Random Forest": {
+          "n_samples": 24,
+          "rmse": 36.28,
+          "mae": 28.8695,
+          "mape_pct": 18.7416,
+          "r2": -0.5449,
+          "mape_category": "Akurasi Baik (10%-20%)"
+        },
+        "LSTM": {
+          "n_samples": 24,
+          "rmse": 34.0097,
+          "mae": 25.1166,
+          "mape_pct": 16.0324,
+          "r2": -0.3576,
+          "mape_category": "Akurasi Baik (10%-20%)"
+        }
+      }
+    },
+    "JB-04": {
+      "nama_kabupaten_kota": "Kabupaten Indramayu",
+      "zona_pesisir": "Pantura",
+      "models": {
+        "ARIMA": {
+          "n_samples": 24,
+          "rmse": 43.2017,
+          "mae": 33.8595,
+          "mape_pct": 15.4965,
+          "r2": -0.0745,
+          "mape_category": "Akurasi Baik (10%-20%)"
+        },
+        "Random Forest": {
+          "n_samples": 24,
+          "rmse": 42.1273,
+          "mae": 32.607,
+          "mape_pct": 14.9691,
+          "r2": -0.0217,
+          "mape_category": "Akurasi Baik (10%-20%)"
+        },
+        "LSTM": {
+          "n_samples": 24,
+          "rmse": 44.2968,
+          "mae": 34.2093,
+          "mape_pct": 15.5912,
+          "r2": -0.1296,
+          "mape_category": "Akurasi Baik (10%-20%)"
+        }
+      }
+    },
+    "JB-05": {
+      "nama_kabupaten_kota": "Kabupaten Cirebon",
+      "zona_pesisir": "Pantura",
+      "models": {
+        "ARIMA": {
+          "n_samples": 24,
+          "rmse": 25.0045,
+          "mae": 20.9767,
+          "mape_pct": 22.7857,
+          "r2": -0.0805,
+          "mape_category": "Akurasi Layak (20%-50%)"
+        },
+        "Random Forest": {
+          "n_samples": 24,
+          "rmse": 26.6819,
+          "mae": 22.2415,
+          "mape_pct": 24.4694,
+          "r2": -0.2304,
+          "mape_category": "Akurasi Layak (20%-50%)"
+        },
+        "LSTM": {
+          "n_samples": 24,
+          "rmse": 23.8735,
+          "mae": 19.481,
+          "mape_pct": 20.3729,
+          "r2": 0.015,
+          "mape_category": "Akurasi Layak (20%-50%)"
+        }
+      }
+    },
+    "JB-06": {
+      "nama_kabupaten_kota": "Kota Cirebon",
+      "zona_pesisir": "Pantura",
+      "models": {
+        "ARIMA": {
+          "n_samples": 24,
+          "rmse": 21.6096,
+          "mae": 18.1067,
+          "mape_pct": 34.9443,
+          "r2": -0.1782,
+          "mape_category": "Akurasi Layak (20%-50%)"
+        },
+        "Random Forest": {
+          "n_samples": 24,
+          "rmse": 21.0587,
+          "mae": 16.3828,
+          "mape_pct": 30.4854,
+          "r2": -0.1189,
+          "mape_category": "Akurasi Layak (20%-50%)"
+        },
+        "LSTM": {
+          "n_samples": 24,
+          "rmse": 18.9624,
+          "mae": 15.7207,
+          "mape_pct": 29.5094,
+          "r2": 0.0928,
+          "mape_category": "Akurasi Layak (20%-50%)"
+        }
+      }
+    },
+    "JB-07": {
+      "nama_kabupaten_kota": "Kabupaten Sukabumi",
+      "zona_pesisir": "Pansela",
+      "models": {
+        "ARIMA": {
+          "n_samples": 24,
+          "rmse": 11.5607,
+          "mae": 10.0031,
+          "mape_pct": 15.7236,
+          "r2": -0.3088,
+          "mape_category": "Akurasi Baik (10%-20%)"
+        },
+        "Random Forest": {
+          "n_samples": 24,
+          "rmse": 12.1085,
+          "mae": 9.6909,
+          "mape_pct": 13.3952,
+          "r2": -0.4357,
+          "mape_category": "Akurasi Baik (10%-20%)"
+        },
+        "LSTM": {
+          "n_samples": 24,
+          "rmse": 11.2269,
+          "mae": 9.8927,
+          "mape_pct": 14.0278,
+          "r2": -0.2343,
+          "mape_category": "Akurasi Baik (10%-20%)"
+        }
+      }
+    },
+    "JB-08": {
+      "nama_kabupaten_kota": "Kabupaten Cianjur",
+      "zona_pesisir": "Pansela",
+      "models": {
+        "ARIMA": {
+          "n_samples": 24,
+          "rmse": 5.9736,
+          "mae": 5.3496,
+          "mape_pct": 11.4186,
+          "r2": 0.1163,
+          "mape_category": "Akurasi Baik (10%-20%)"
+        },
+        "Random Forest": {
+          "n_samples": 24,
+          "rmse": 6.7545,
+          "mae": 5.7351,
+          "mape_pct": 12.471,
+          "r2": -0.1299,
+          "mape_category": "Akurasi Baik (10%-20%)"
+        },
+        "LSTM": {
+          "n_samples": 24,
+          "rmse": 10.8109,
+          "mae": 8.7484,
+          "mape_pct": 16.7565,
+          "r2": -1.8945,
+          "mape_category": "Akurasi Baik (10%-20%)"
+        }
+      }
+    },
+    "JB-09": {
+      "nama_kabupaten_kota": "Kabupaten Garut",
+      "zona_pesisir": "Pansela",
+      "models": {
+        "ARIMA": {
+          "n_samples": 24,
+          "rmse": 8.4587,
+          "mae": 6.8787,
+          "mape_pct": 12.6087,
+          "r2": -0.1425,
+          "mape_category": "Akurasi Baik (10%-20%)"
+        },
+        "Random Forest": {
+          "n_samples": 24,
+          "rmse": 8.8358,
+          "mae": 7.0886,
+          "mape_pct": 12.4598,
+          "r2": -0.2467,
+          "mape_category": "Akurasi Baik (10%-20%)"
+        },
+        "LSTM": {
+          "n_samples": 24,
+          "rmse": 9.9246,
+          "mae": 8.0912,
+          "mape_pct": 13.3113,
+          "r2": -0.5729,
+          "mape_category": "Akurasi Baik (10%-20%)"
+        }
+      }
+    },
+    "JB-10": {
+      "nama_kabupaten_kota": "Kabupaten Tasikmalaya",
+      "zona_pesisir": "Pansela",
+      "models": {
+        "ARIMA": {
+          "n_samples": 24,
+          "rmse": 10.6928,
+          "mae": 8.0029,
+          "mape_pct": 16.9095,
+          "r2": -1.2075,
+          "mape_category": "Akurasi Baik (10%-20%)"
+        },
+        "Random Forest": {
+          "n_samples": 24,
+          "rmse": 8.9112,
+          "mae": 7.2815,
+          "mape_pct": 18.2532,
+          "r2": -0.5332,
+          "mape_category": "Akurasi Baik (10%-20%)"
+        },
+        "LSTM": {
+          "n_samples": 24,
+          "rmse": 11.2208,
+          "mae": 8.8503,
+          "mape_pct": 18.221,
+          "r2": -1.4309,
+          "mape_category": "Akurasi Baik (10%-20%)"
+        }
+      }
+    },
+    "JB-11": {
+      "nama_kabupaten_kota": "Kabupaten Pangandaran",
+      "zona_pesisir": "Pansela",
+      "models": {
+        "ARIMA": {
+          "n_samples": 24,
+          "rmse": 8.9096,
+          "mae": 8.1259,
+          "mape_pct": 12.5358,
+          "r2": 0.0401,
+          "mape_category": "Akurasi Baik (10%-20%)"
+        },
+        "Random Forest": {
+          "n_samples": 24,
+          "rmse": 10.0005,
+          "mae": 8.8101,
+          "mape_pct": 12.7857,
+          "r2": -0.2093,
+          "mape_category": "Akurasi Baik (10%-20%)"
+        },
+        "LSTM": {
+          "n_samples": 24,
+          "rmse": 11.4242,
+          "mae": 9.5515,
+          "mape_pct": 13.6057,
+          "r2": -0.5781,
+          "mape_category": "Akurasi Baik (10%-20%)"
+        }
+      }
+    }
+  },
+  "model_details": {
+    "arima_orders": [
+      {
+        "id_kabupaten": "JB-01",
+        "nama_kabupaten_kota": "Kabupaten Bekasi",
+        "order": [
+          1,
+          0,
+          1
+        ],
+        "trend": "c",
+        "aic": 722.1428,
+        "adf_pvalue": 0.0
+      },
+      {
+        "id_kabupaten": "JB-02",
+        "nama_kabupaten_kota": "Kabupaten Karawang",
+        "order": [
+          0,
+          0,
+          0
+        ],
+        "trend": "c",
+        "aic": 705.3807,
+        "adf_pvalue": 0.0
+      },
+      {
+        "id_kabupaten": "JB-03",
+        "nama_kabupaten_kota": "Kabupaten Subang",
+        "order": [
+          2,
+          0,
+          1
+        ],
+        "trend": "c",
+        "aic": 668.724,
+        "adf_pvalue": 0.0
+      },
+      {
+        "id_kabupaten": "JB-04",
+        "nama_kabupaten_kota": "Kabupaten Indramayu",
+        "order": [
+          0,
+          0,
+          0
+        ],
+        "trend": "c",
+        "aic": 718.5353,
+        "adf_pvalue": 0.0
+      },
+      {
+        "id_kabupaten": "JB-05",
+        "nama_kabupaten_kota": "Kabupaten Cirebon",
+        "order": [
+          0,
+          0,
+          0
+        ],
+        "trend": "ct",
+        "aic": 641.7041,
+        "adf_pvalue": 0.0
+      },
+      {
+        "id_kabupaten": "JB-06",
+        "nama_kabupaten_kota": "Kota Cirebon",
+        "order": [
+          1,
+          0,
+          1
+        ],
+        "trend": "ct",
+        "aic": 612.4461,
+        "adf_pvalue": 0.0
+      },
+      {
+        "id_kabupaten": "JB-07",
+        "nama_kabupaten_kota": "Kabupaten Sukabumi",
+        "order": [
+          0,
+          0,
+          2
+        ],
+        "trend": "ct",
+        "aic": 514.5663,
+        "adf_pvalue": 0.034624
+      },
+      {
+        "id_kabupaten": "JB-08",
+        "nama_kabupaten_kota": "Kabupaten Cianjur",
+        "order": [
+          0,
+          1,
+          1
+        ],
+        "trend": "t",
+        "aic": 447.0498,
+        "adf_pvalue": 0.0
+      },
+      {
+        "id_kabupaten": "JB-09",
+        "nama_kabupaten_kota": "Kabupaten Garut",
+        "order": [
+          2,
+          1,
+          1
+        ],
+        "trend": "t",
+        "aic": 478.1338,
+        "adf_pvalue": 6e-06
+      },
+      {
+        "id_kabupaten": "JB-10",
+        "nama_kabupaten_kota": "Kabupaten Tasikmalaya",
+        "order": [
+          1,
+          0,
+          1
+        ],
+        "trend": "ct",
+        "aic": 434.0918,
+        "adf_pvalue": 0.005437
+      },
+      {
+        "id_kabupaten": "JB-11",
+        "nama_kabupaten_kota": "Kabupaten Pangandaran",
+        "order": [
+          0,
+          0,
+          0
+        ],
+        "trend": "ct",
+        "aic": 493.3345,
+        "adf_pvalue": 0.0
+      }
+    ],
+    "random_forest": {
+      "best_params": {
+        "n_estimators": 300,
+        "max_depth": 10,
+        "min_samples_split": 2
+      },
+      "best_cv_rmse": 23.5555,
+      "top_10_feature_importance": [
+        {
+          "fitur": "target_roll_mean_3",
+          "importance": 0.32074627526713545,
+          "importance_pct": 32.07
+        },
+        {
+          "fitur": "laju_penurunan_tanah_cm_thn",
+          "importance": 0.227390598371001,
+          "importance_pct": 22.74
+        },
+        {
+          "fitur": "elevasi_rata_rata_m",
+          "importance": 0.2135111792183163,
+          "importance_pct": 21.35
+        },
+        {
+          "fitur": "panjang_tanggul_pengaman_km",
+          "importance": 0.1197559182822545,
+          "importance_pct": 11.98
+        },
+        {
+          "fitur": "tinggi_gelombang_m",
+          "importance": 0.017380995061126853,
+          "importance_pct": 1.74
+        },
+        {
+          "fitur": "tinggi_pasang_maks_m",
+          "importance": 0.016421963967636097,
+          "importance_pct": 1.64
+        },
+        {
+          "fitur": "curah_hujan_bulanan_mm",
+          "importance": 0.015601511617846243,
+          "importance_pct": 1.56
+        },
+        {
+          "fitur": "target_lag_2",
+          "importance": 0.01242144975543923,
+          "importance_pct": 1.24
+        },
+        {
+          "fitur": "target_lag_1",
+          "importance": 0.011846143965243703,
+          "importance_pct": 1.18
+        },
+        {
+          "fitur": "suhu_permukaan_laut_c",
+          "importance": 0.009763599335175156,
+          "importance_pct": 0.98
+        }
+      ]
+    },
+    "lstm": {
+      "best_config": {
+        "lookback": 6,
+        "n_features": 24,
+        "units": 64,
+        "dropout": 0.2,
+        "batch_size": 32,
+        "epochs_ran": 27,
+        "best_val_loss": 0.007314
+      }
+    }
+  },
+  "eda_highlights": {
+    "frequency": "monthly",
+    "rows": 1056,
+    "cols": 21,
+    "time_range": [
+      "2018-01",
+      "2025-12"
+    ],
+    "duplicate_keys": 0,
+    "missing_total": 0,
+    "target_stats": {
+      "count": 1056.0,
+      "mean": 91.8048,
+      "std": 56.6517,
+      "min": 19.2,
+      "25%": 48.0,
+      "50%": 69.95,
+      "75%": 127.9,
+      "max": 323.5
+    },
+    "adf_stationary_level_count": 9,
+    "adf_stationary_diff1_count": 11
+  },
+  "tabel_3_4_artifacts_verified": {
+    "dataset_pesisir_jabar_bulanan.csv": true,
+    "dataset_pesisir_jabar_tahunan.csv": true,
+    "model_arima.pkl": true,
+    "model_rf.joblib": true,
+    "model_lstm.keras": true,
+    "scaler_minmax.joblib": true,
+    "metrics_summary.json": true
+  }
+}

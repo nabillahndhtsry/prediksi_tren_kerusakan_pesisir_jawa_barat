@@ -1,0 +1,12 @@
+id_kabupaten,nama_kabupaten_kota,zona_pesisir,count,mean,std,min,median,max
+JB-04,Kabupaten Indramayu,Pantura,96,204.4365,37.0042,131.7,204.4,323.5
+JB-02,Kabupaten Karawang,Pantura,96,151.4031,30.8391,88.0,149.35,229.8
+JB-01,Kabupaten Bekasi,Pantura,96,128.0802,36.274,63.9,121.9,246.6
+JB-03,Kabupaten Subang,Pantura,96,123.6885,27.9328,68.1,122.35,210.7
+JB-05,Kabupaten Cirebon,Pantura,96,101.5542,21.7542,57.1,100.35,160.2
+JB-07,Kabupaten Sukabumi,Pansela,96,61.9844,11.0278,39.4,61.5,84.7
+JB-11,Kabupaten Pangandaran,Pansela,96,58.1219,10.1765,38.4,57.25,83.7
+JB-06,Kota Cirebon,Pantura,96,54.851,17.7281,25.0,53.9,104.7
+JB-09,Kabupaten Garut,Pansela,96,51.1969,9.1287,32.7,51.55,72.4
+JB-08,Kabupaten Cianjur,Pansela,96,39.5,8.9118,23.2,39.8,59.1
+JB-10,Kabupaten Tasikmalaya,Pansela,96,35.0365,8.6644,19.2,34.9,58.6

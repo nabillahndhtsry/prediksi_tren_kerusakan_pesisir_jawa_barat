@@ -1,0 +1,12 @@
+id_kabupaten,nama_kabupaten_kota,zona_pesisir,adf_stat_level,adf_pvalue_level,stationary_at_level,adf_stat_diff1,adf_pvalue_diff1,stationary_at_diff1
+JB-01,Kabupaten Bekasi,Pantura,-7.3899,0.0,True,-5.6164,1e-06,True
+JB-02,Kabupaten Karawang,Pantura,-7.7829,0.0,True,-8.2065,0.0,True
+JB-03,Kabupaten Subang,Pantura,-7.0582,0.0,True,-5.7505,1e-06,True
+JB-04,Kabupaten Indramayu,Pantura,-8.2491,0.0,True,-3.8682,0.002282,True
+JB-05,Kabupaten Cirebon,Pantura,-8.9714,0.0,True,-5.0457,1.8e-05,True
+JB-06,Kota Cirebon,Pantura,-8.0888,0.0,True,-4.1135,0.00092,True
+JB-07,Kabupaten Sukabumi,Pansela,-3.0029,0.034624,True,-6.2778,0.0,True
+JB-08,Kabupaten Cianjur,Pansela,-0.5001,0.892002,False,-5.9483,0.0,True
+JB-09,Kabupaten Garut,Pansela,-0.756,0.831706,False,-5.2945,6e-06,True
+JB-10,Kabupaten Tasikmalaya,Pansela,-3.6174,0.005437,True,-5.602,1e-06,True
+JB-11,Kabupaten Pangandaran,Pansela,-5.8205,0.0,True,-6.4165,0.0,True

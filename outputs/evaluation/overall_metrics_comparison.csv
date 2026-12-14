@@ -1,0 +1,4 @@
+model,n_samples,rmse,mae,mape_pct,r2,mape_category
+LSTM,264,24.5746,17.2023,17.5543,0.8119,Akurasi Baik (10%-20%)
+Random Forest,264,25.545,17.4974,17.9669,0.7968,Akurasi Baik (10%-20%)
+ARIMA,264,29.2121,19.1646,19.1542,0.7343,Akurasi Baik (10%-20%)
