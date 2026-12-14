@@ -9,6 +9,7 @@ from __future__ import annotations
 import json
 import os
 import pickle
+import warnings
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -309,14 +310,196 @@ def load_static_data() -> dict:
     }
 
 
+CORE_PREDICTORS = [
+    "panjang_garis_pantai_km",
+    "elevasi_rata_rata_m",
+    "curah_hujan_bulanan_mm",
+    "kecepatan_angin_knot",
+    "suhu_permukaan_laut_c",
+    "tinggi_pasang_maks_m",
+    "tinggi_gelombang_m",
+    "laju_penurunan_tanah_cm_thn",
+    "panjang_tanggul_pengaman_km",
+]
+TARGET_COL = "total_luas_kerusakan_hektar"
+
+
+def _prepare_training_context() -> tuple[pd.DataFrame, list[str], list[str], object, list[int], int, dict]:
+    """Menyiapkan data latih temporal 75% (2018–2023) untuk rekonstruksi portabel bila versi pustaka berbeda."""
+    from sklearn.preprocessing import OneHotEncoder
+
+    df = pd.read_csv(BASE_DIR / "dataset_pesisir_jabar_bulanan.csv").sort_values(
+        ["id_kabupaten", "tahun", "bulan"]
+    ).reset_index(drop=True)
+    with open(BASE_DIR / "artifacts" / "metrics_summary.json", "r", encoding="utf-8") as f:
+        metrics_summary = json.load(f)
+
+    train_parts = []
+    for _, grp in df.groupby("id_kabupaten", sort=False):
+        g = grp.sort_values(["id_kabupaten", "tahun", "bulan"]).reset_index(drop=True)
+        cut = int(round(len(g) * 0.75))
+        train_parts.append(g.iloc[:cut].copy())
+    train_df = pd.concat(train_parts, ignore_index=True)
+
+    train_df["bulan_sin"] = np.sin(2.0 * np.pi * train_df["bulan"].astype(float) / 12.0)
+    train_df["bulan_cos"] = np.cos(2.0 * np.pi * train_df["bulan"].astype(float) / 12.0)
+    train_df["zona_pantura"] = (train_df["zona_pesisir"].str.lower() == "pantura").astype(float)
+
+    ohe = OneHotEncoder(sparse_output=False, handle_unknown="ignore", dtype=float)
+    ohe.fit(train_df[["id_kabupaten"]])
+    kolom_ohe = [f"kab_{k}" for k in ohe.categories_[0]]
+    train_df = pd.concat(
+        [train_df, pd.DataFrame(ohe.transform(train_df[["id_kabupaten"]]), columns=kolom_ohe, index=train_df.index)],
+        axis=1,
+    )
+
+    tp = metrics_summary["adaptive_temporal_params"]
+    rf_lags = list(tp["rf_lags"])
+    roll_w = int(tp["rf_rolling_window"])
+    lag_cols = [f"target_lag_{l}" for l in rf_lags] + [f"target_roll_mean_{roll_w}"]
+    exog_cols = CORE_PREDICTORS + ["bulan_sin", "bulan_cos", "zona_pantura"] + kolom_ohe
+    rf_cols = exog_cols + lag_cols
+    return train_df, exog_cols, rf_cols, ohe, rf_lags, roll_w, metrics_summary
+
+
+def _rebuild_scaler_bundle(
+    train_df: pd.DataFrame,
+    exog_cols: list[str],
+    rf_cols: list[str],
+    ohe: object,
+    rf_lags: list[int],
+    metrics_summary: dict,
+) -> dict:
+    """Membangun ulang MinMaxScaler & OneHotEncoder secara deterministik pada data latih."""
+    from sklearn.preprocessing import MinMaxScaler
+
+    feature_scaler = MinMaxScaler(feature_range=(0, 1)).fit(train_df[exog_cols].to_numpy(dtype=float))
+    target_scaler = MinMaxScaler(feature_range=(0, 1)).fit(train_df[[TARGET_COL]].to_numpy(dtype=float))
+    return {
+        "target_scaler": target_scaler,
+        "feature_scaler": feature_scaler,
+        "onehot_encoder": ohe,
+        "lstm_exog_columns": exog_cols,
+        "rf_feature_columns": rf_cols,
+        "target_column": TARGET_COL,
+        "lookback": int(metrics_summary["adaptive_temporal_params"]["lookback_lstm"]),
+        "rf_lags": rf_lags,
+        "frequency": metrics_summary.get("frequency", "monthly"),
+    }
+
+
+def _rebuild_arima_bundle(train_df: pd.DataFrame, metrics_summary: dict) -> dict:
+    """Membangun ulang 11 model ARIMA berdasarkan orde (p,d,q) & trend di metrics_summary.json."""
+    from statsmodels.tsa.arima.model import ARIMA
+
+    arima_models = {}
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        for item in metrics_summary["model_details"]["arima_orders"]:
+            id_kab = item["id_kabupaten"]
+            y_tr = (
+                train_df[train_df["id_kabupaten"] == id_kab]
+                .sort_values(["tahun", "bulan"])[TARGET_COL]
+                .to_numpy(dtype=float)
+            )
+            fit = ARIMA(
+                y_tr,
+                order=tuple(item["order"]),
+                trend=item["trend"],
+                enforce_stationarity=True,
+                enforce_invertibility=True,
+            ).fit()
+            arima_models[id_kab] = {
+                "regency_name": item["nama_kabupaten_kota"],
+                "order": tuple(item["order"]),
+                "trend": item["trend"],
+                "aic": item["aic"],
+                "fitted_model": fit,
+            }
+    return {"frequency": "monthly", "models_by_entity": arima_models}
+
+
+def _rebuild_rf_bundle(
+    train_df: pd.DataFrame,
+    rf_cols: list[str],
+    rf_lags: list[int],
+    roll_w: int,
+    metrics_summary: dict,
+) -> dict:
+    """Melatih ulang Random Forest deterministik bila joblib lintas versi scikit-learn tidak kompatibel."""
+    from sklearn.ensemble import RandomForestRegressor
+
+    lag_cols = [f"target_lag_{l}" for l in rf_lags] + [f"target_roll_mean_{roll_w}"]
+    rf_parts = []
+    for _, grp in train_df.groupby("id_kabupaten", sort=False):
+        g = grp.sort_values(["id_kabupaten", "tahun", "bulan"]).copy()
+        for l in rf_lags:
+            g[f"target_lag_{l}"] = g[TARGET_COL].shift(l)
+        g[f"target_roll_mean_{roll_w}"] = g[TARGET_COL].shift(1).rolling(roll_w).mean()
+        rf_parts.append(g.dropna(subset=lag_cols))
+    rf_train_df = pd.concat(rf_parts, ignore_index=True).sort_values(["id_kabupaten", "tahun", "bulan"])
+
+    best_params = metrics_summary["model_details"]["random_forest"]["best_params"]
+    rf_model = RandomForestRegressor(**best_params, random_state=42, n_jobs=1)
+    rf_model.fit(rf_train_df[rf_cols].to_numpy(dtype=float), rf_train_df[TARGET_COL].to_numpy(dtype=float))
+    return {"model": rf_model, "best_params": best_params, "feature_columns": rf_cols}
+
+
+def _load_lstm_portable() -> tf.keras.Model:
+    """Memuat model LSTM dengan fallback bobot NumPy portabel lintas versi Keras/TF."""
+    try:
+        return tf.keras.models.load_model(BASE_DIR / "artifacts" / "model_lstm.keras", compile=False)
+    except Exception:
+        with open(BASE_DIR / "artifacts" / "metrics_summary.json", "r", encoding="utf-8") as f:
+            metrics_summary = json.load(f)
+        cfg = metrics_summary["model_details"]["lstm"]["best_config"]
+        model = tf.keras.Sequential(
+            [
+                tf.keras.layers.Input(shape=(int(cfg["lookback"]), int(cfg["n_features"]))),
+                tf.keras.layers.LSTM(units=int(cfg["units"]), return_sequences=False),
+                tf.keras.layers.Dropout(float(cfg["dropout"])),
+                tf.keras.layers.Dense(1),
+            ]
+        )
+        npz_path = BASE_DIR / "artifacts" / "lstm_weights_portable.npz"
+        with np.load(npz_path) as npz:
+            weights = [npz[f"w_{i}"] for i in range(len(npz.files))]
+        model.set_weights(weights)
+        return model
+
+
 @st.cache_resource(show_spinner="Memuat model ARIMA, Random Forest, dan LSTM...")
 def load_trained_artifacts() -> dict:
-    """Memuat artefak model terlatih dan objek MinMaxScaler satu kali saja."""
-    scaler_bundle = joblib.load(BASE_DIR / "artifacts" / "scaler_minmax.joblib")
-    with open(BASE_DIR / "artifacts" / "model_arima.pkl", "rb") as f:
-        arima_bundle = pickle.load(f)
-    rf_bundle = joblib.load(BASE_DIR / "artifacts" / "model_rf.joblib")
-    lstm_model = tf.keras.models.load_model(BASE_DIR / "artifacts" / "model_lstm.keras")
+    """Memuat artefak model terlatih dengan fallback otomatis bila terjadi perbedaan versi pustaka."""
+    ctx = None
+
+    def get_ctx():
+        nonlocal ctx
+        if ctx is None:
+            ctx = _prepare_training_context()
+        return ctx
+
+    try:
+        scaler_bundle = joblib.load(BASE_DIR / "artifacts" / "scaler_minmax.joblib")
+    except Exception:
+        train_df, exog_cols, rf_cols, ohe, rf_lags, _, metrics_summary = get_ctx()
+        scaler_bundle = _rebuild_scaler_bundle(train_df, exog_cols, rf_cols, ohe, rf_lags, metrics_summary)
+
+    try:
+        with open(BASE_DIR / "artifacts" / "model_arima.pkl", "rb") as f:
+            arima_bundle = pickle.load(f)
+    except Exception:
+        train_df, _, _, _, _, _, metrics_summary = get_ctx()
+        arima_bundle = _rebuild_arima_bundle(train_df, metrics_summary)
+
+    try:
+        rf_bundle = joblib.load(BASE_DIR / "artifacts" / "model_rf.joblib")
+    except Exception:
+        train_df, _, rf_cols, _, rf_lags, roll_w, metrics_summary = get_ctx()
+        rf_bundle = _rebuild_rf_bundle(train_df, rf_cols, rf_lags, roll_w, metrics_summary)
+
+    lstm_model = _load_lstm_portable()
+
     return {
         "scaler": scaler_bundle,
         "arima": arima_bundle,
