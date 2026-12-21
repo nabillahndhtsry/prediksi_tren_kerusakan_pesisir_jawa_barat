@@ -1,14 +1,14 @@
 {
   "frequency": "monthly",
   "adaptive_temporal_params": {
-    "lookback_lstm": 6,
+    "lookback_lstm": 12,
     "rf_lags": [
       1,
       2
     ],
     "rf_rolling_window": 3,
     "max_history_lag": 3,
-    "retensi_tanpa_padding": 18,
+    "retensi_tanpa_padding": 12,
     "retensi_dengan_konteks_ekor_latih": 24
   },
   "leakage_audit": {
@@ -36,10 +36,10 @@
   "best_model": {
     "name": "LSTM",
     "n_samples": 264,
-    "rmse": 24.5746,
-    "mae": 17.2023,
-    "mape_pct": 17.5543,
-    "r2": 0.8119,
+    "rmse": 24.169,
+    "mae": 17.182,
+    "mape_pct": 17.718,
+    "r2": 0.8181,
     "mape_category": "Akurasi Baik (10%-20%)"
   },
   "overall_comparison": {
@@ -61,10 +61,10 @@
     },
     "LSTM": {
       "n_samples": 264,
-      "rmse": 24.5746,
-      "mae": 17.2023,
-      "mape_pct": 17.5543,
-      "r2": 0.8119,
+      "rmse": 24.169,
+      "mae": 17.182,
+      "mape_pct": 17.718,
+      "r2": 0.8181,
       "mape_category": "Akurasi Baik (10%-20%)"
     }
   },
@@ -96,10 +96,10 @@
       },
       "LSTM": {
         "n_samples": 120,
-        "rmse": 10.9347,
-        "mae": 9.0268,
-        "mape_pct": 15.1845,
-        "r2": 0.2665,
+        "rmse": 10.4268,
+        "mae": 8.702,
+        "mape_pct": 14.8664,
+        "r2": 0.3331,
         "mape_category": "Akurasi Baik (10%-20%)"
       }
     },
@@ -122,11 +122,11 @@
       },
       "LSTM": {
         "n_samples": 144,
-        "rmse": 31.7417,
-        "mae": 24.0152,
-        "mape_pct": 19.5292,
-        "r2": 0.6774,
-        "mape_category": "Akurasi Baik (10%-20%)"
+        "rmse": 31.3102,
+        "mae": 24.2487,
+        "mape_pct": 20.0942,
+        "r2": 0.6861,
+        "mape_category": "Akurasi Layak (20%-50%)"
       }
     }
   },
@@ -153,11 +153,11 @@
         },
         "LSTM": {
           "n_samples": 24,
-          "rmse": 36.0537,
-          "mae": 26.8928,
-          "mape_pct": 19.2773,
-          "r2": 0.0108,
-          "mape_category": "Akurasi Baik (10%-20%)"
+          "rmse": 35.5251,
+          "mae": 28.0643,
+          "mape_pct": 21.3156,
+          "r2": 0.0396,
+          "mape_category": "Akurasi Layak (20%-50%)"
         }
       }
     },
@@ -183,10 +183,10 @@
         },
         "LSTM": {
           "n_samples": 24,
-          "rmse": 26.3998,
-          "mae": 22.6704,
-          "mape_pct": 16.3922,
-          "r2": 0.0933,
+          "rmse": 27.1206,
+          "mae": 23.2941,
+          "mape_pct": 17.0188,
+          "r2": 0.0431,
           "mape_category": "Akurasi Baik (10%-20%)"
         }
       }
@@ -213,10 +213,10 @@
         },
         "LSTM": {
           "n_samples": 24,
-          "rmse": 34.0097,
-          "mae": 25.1166,
-          "mape_pct": 16.0324,
-          "r2": -0.3576,
+          "rmse": 33.8416,
+          "mae": 24.7206,
+          "mape_pct": 15.7207,
+          "r2": -0.3442,
           "mape_category": "Akurasi Baik (10%-20%)"
         }
       }
@@ -243,10 +243,10 @@
         },
         "LSTM": {
           "n_samples": 24,
-          "rmse": 44.2968,
-          "mae": 34.2093,
-          "mape_pct": 15.5912,
-          "r2": -0.1296,
+          "rmse": 42.1551,
+          "mae": 33.5337,
+          "mape_pct": 15.798,
+          "r2": -0.023,
           "mape_category": "Akurasi Baik (10%-20%)"
         }
       }
@@ -273,10 +273,10 @@
         },
         "LSTM": {
           "n_samples": 24,
-          "rmse": 23.8735,
-          "mae": 19.481,
-          "mape_pct": 20.3729,
-          "r2": 0.015,
+          "rmse": 24.1384,
+          "mae": 19.8393,
+          "mape_pct": 21.1026,
+          "r2": -0.007,
           "mape_category": "Akurasi Layak (20%-50%)"
         }
       }
@@ -303,10 +303,10 @@
         },
         "LSTM": {
           "n_samples": 24,
-          "rmse": 18.9624,
-          "mae": 15.7207,
-          "mape_pct": 29.5094,
-          "r2": 0.0928,
+          "rmse": 19.4796,
+          "mae": 16.0405,
+          "mape_pct": 29.6096,
+          "r2": 0.0426,
           "mape_category": "Akurasi Layak (20%-50%)"
         }
       }
@@ -333,10 +333,10 @@
         },
         "LSTM": {
           "n_samples": 24,
-          "rmse": 11.2269,
-          "mae": 9.8927,
-          "mape_pct": 14.0278,
-          "r2": -0.2343,
+          "rmse": 11.7371,
+          "mae": 10.436,
+          "mape_pct": 15.0379,
+          "r2": -0.349,
           "mape_category": "Akurasi Baik (10%-20%)"
         }
       }
@@ -363,10 +363,10 @@
         },
         "LSTM": {
           "n_samples": 24,
-          "rmse": 10.8109,
-          "mae": 8.7484,
-          "mape_pct": 16.7565,
-          "r2": -1.8945,
+          "rmse": 11.2828,
+          "mae": 9.3254,
+          "mape_pct": 18.0498,
+          "r2": -2.1527,
           "mape_category": "Akurasi Baik (10%-20%)"
         }
       }
@@ -393,10 +393,10 @@
         },
         "LSTM": {
           "n_samples": 24,
-          "rmse": 9.9246,
-          "mae": 8.0912,
-          "mape_pct": 13.3113,
-          "r2": -0.5729,
+          "rmse": 8.5787,
+          "mae": 7.0026,
+          "mape_pct": 12.1421,
+          "r2": -0.1752,
           "mape_category": "Akurasi Baik (10%-20%)"
         }
       }
@@ -423,10 +423,10 @@
         },
         "LSTM": {
           "n_samples": 24,
-          "rmse": 11.2208,
-          "mae": 8.8503,
-          "mape_pct": 18.221,
-          "r2": -1.4309,
+          "rmse": 9.2207,
+          "mae": 7.3997,
+          "mape_pct": 15.6313,
+          "r2": -0.6415,
           "mape_category": "Akurasi Baik (10%-20%)"
         }
       }
@@ -453,10 +453,10 @@
         },
         "LSTM": {
           "n_samples": 24,
-          "rmse": 11.4242,
-          "mae": 9.5515,
-          "mape_pct": 13.6057,
-          "r2": -0.5781,
+          "rmse": 10.9503,
+          "mae": 9.3461,
+          "mape_pct": 13.4711,
+          "r2": -0.4499,
           "mape_category": "Akurasi Baik (10%-20%)"
         }
       }
@@ -603,6 +603,7 @@
         "max_depth": 10,
         "min_samples_split": 2
       },
+      "n_features": 26,
       "best_cv_rmse": 23.5555,
       "top_10_feature_importance": [
         {
@@ -659,13 +660,13 @@
     },
     "lstm": {
       "best_config": {
-        "lookback": 6,
+        "lookback": 12,
         "n_features": 24,
         "units": 64,
         "dropout": 0.2,
         "batch_size": 32,
-        "epochs_ran": 27,
-        "best_val_loss": 0.007314
+        "epochs_ran": 21,
+        "best_val_loss": 0.007274
       }
     }
   },
