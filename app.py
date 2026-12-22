@@ -802,6 +802,7 @@ def render_sidebar(coords_df: pd.DataFrame, metrics_summary: dict) -> tuple[str,
                 <b>Ringkasan Sistem Prediksi</b><br>
                 • Catatan Kejadian: 2018–2025 (11 Daerah)<br>
                 • Dataset: 1.056 baris (2018–2025)<br>
+                  (DIBI BNPB & BPBD Jabar, DKP Jabar, BIG/InaTides, BMKG Maritim, NOAA, dan Badan Geologi)
                 • Split Temporal: 75% : 25%<br>
                 • Ingatan AI (LSTM): {lookback_val} Bulan Terakhir<br>
                 • Faktor Random Forest: {n_rf_total} Faktor<br>
@@ -986,7 +987,6 @@ def render_modul_proyeksi(
 
     # 4 Kartu Angka Mudah Dipahami
     ketepatan_pct = max(0.0, 100.0 - float(active_best["mape_pct"]))
-    r2_val = float(active_best["r2"])
     c1, c2, c3, c4 = st.columns(4)
     with c1:
         render_kpi_card(
@@ -1010,21 +1010,30 @@ def render_modul_proyeksi(
             accent="#2563EB",
         )
     with c4:
-        if r2_val >= 0:
-            r2_display = f"{r2_val * 100:.1f} %"
-            r2_desc = f"Kecocokan garis perkiraan terhadap naik-turun kejadian nyata (skor R² = {r2_val:.2f})."
-        else:
-            r2_display = f"{best_global['r2'] * 100:.1f} % (Jabar)"
-            r2_desc = (
-                f"Pola gabungan 11 daerah sangat cocok (R² = {best_global['r2']:.2f}); "
-                f"fluktuasi musiman 1 daerah lebih acak (skor lokal {r2_val:.2f})."
+        if is_all:
+            r2_val = float(active_best["r2"])
+            if r2_val >= 0:
+                r2_display = f"{r2_val * 100:.1f} %"
+                r2_desc = f"Kecocokan garis perkiraan terhadap naik-turun kejadian nyata (skor R² = {r2_val:.2f})."
+            else:
+                r2_display = f"{best_global['r2'] * 100:.1f} % (Jabar)"
+                r2_desc = (
+                    f"Pola gabungan 11 daerah sangat cocok (R² = {best_global['r2']:.2f}); "
+                    f"fluktuasi musiman 1 daerah lebih acak (skor lokal {r2_val:.2f})."
+                )
+            render_kpi_card(
+                "Kecocokan Pola Kejadian (R²)",
+                r2_display,
+                r2_desc,
+                accent="#4F46E5",
             )
-        render_kpi_card(
-            "Kecocokan Pola Kejadian (R²)",
-            r2_display,
-            r2_desc,
-            accent="#4F46E5",
-        )
+        else:
+            render_kpi_card(
+                "Selisih Absolut (MAE)",
+                f"{active_best['mae']:.1f} ha",
+                "Rata-rata selisih absolut antara perkiraan dan kejadian nyata per bulan.",
+                accent="#4F46E5",
+            )
 
     st.markdown("")
     chart_window = st.radio(
@@ -1198,9 +1207,11 @@ def render_modul_proyeksi(
     display_df["Tingkat Ketepatan (%)"] = 100.0 - display_df["mape_pct"].astype(float)
     display_df["Penilaian Mudah"] = display_df["mape_pct"].apply(classify_mape_public)
 
-    table_show = display_df[
-        ["Metode Prediksi", "rmse", "mae", "mape_pct", "Tingkat Ketepatan (%)", "r2", "Penilaian Mudah"]
-    ].rename(
+    table_columns = ["Metode Prediksi", "rmse", "mae", "mape_pct", "Tingkat Ketepatan (%)"]
+    if is_all:
+        table_columns.append("r2")
+    table_columns.append("Penilaian Mudah")
+    table_show = display_df[table_columns].rename(
         columns={
             "rmse": "Rata-rata Meleset (RMSE, ha)",
             "mae": "Selisih Harian/Bulanan (MAE, ha)",
